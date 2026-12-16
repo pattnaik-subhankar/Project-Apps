@@ -35,7 +35,7 @@
       prog: "Preparedness: {p}%", prog_hint: "checklists save automatically",
       risk_cyc: "Cyclone", risk_flood: "Flood / waterlogging", risk_quake: "Earthquake (zone {z})", risk_heat: "Heatwave", risk_tsu: "Tsunami / surge",
       lvl_high: "HIGH", lvl_mod: "MODERATE", lvl_low: "LOW",
-      sec_overview: "Your risk profile", sec_numbers: "Emergency numbers", sec_family: "Family plan", sec_h72: "First 72 hours", sec_sustain: "Two-week sustain", sec_water: "Water", sec_food: "Food", sec_cooking: "Cooking without power", sec_power: "Power & light", sec_firstaid: "First aid", sec_health: "Health & elderly", sec_tools: "Tools & gear", sec_gobags: "Go-bags", sec_kit: "Kit & expiry tracker", sec_harden: "Home hardening", sec_quake: "Earthquake drill", sec_heat: "Heatwave", sec_flood: "Flood", sec_docs: "Documents & money", sec_diy: "DIY survival tactics", sec_shop: "Shopping list", sec_calendar: "30-day build",
+      sec_overview: "Your risk profile", sec_numbers: "Emergency numbers", sec_family: "Family plan", sec_h72: "First 72 hours", sec_sustain: "Two-week sustain", sec_water: "Water", sec_food: "Food", sec_cooking: "Cooking without power", sec_power: "Power & light", sec_firstaid: "First aid", sec_health: "Health & elderly", sec_tools: "Tools & gear", sec_gobags: "Go-bags", sec_kit: "Kit & expiry tracker", sec_harden: "Home hardening", sec_quake: "Earthquake drill", sec_heat: "Heatwave", sec_flood: "Flood", sec_docs: "Documents & money", sec_diy: "DIY survival tactics", sec_shop: "Shopping list", sec_calendar: "30-day build", sec_cyber: "Cyber blackout",
       chip_cyclone: "cyclone", chip_flood: "flood", chip_heat: "heat", chip_eq: "EQ zone {z}", chip_none: "low hazard",
       alert_warn: "⚠️ IMD active warning", alert_area: "Your area", alert_state: "Your state", alert_reg: "Regional",
       season_cyc: "🌪️ Cyclone season is on", season_flood: "🌧️ Monsoon: flood readiness", season_heat: "☀️ Heatwave season", season_winter: "🧥 Winter check", season_month: "📋 Month-end readiness",
@@ -507,6 +507,7 @@
       { id: "diy", icon: "🛠️", title: t("sec_diy"), tag: "core" },
       { id: "shop", icon: "🛒", title: t("sec_shop"), tag: "core" },
       { id: "calendar", icon: "📅", title: t("sec_calendar"), tag: "core" },
+      { id: "cyber", icon: "🛡️", title: t("sec_cyber"), tag: "hazard" },
     ].filter(s => s.show !== false);
 
     const content = {
@@ -724,6 +725,61 @@
           <div class="tier"><h4>₹30,000 · COMPLETE (month 2)</h4>${ul(["Family items + Luminous inverter combo", "10 sandbags + UDee shovel", "Golden Prize cans + Everyday powder", "Car jumper cables + glovebox kit", "Window boards + brackets", "2-week medicine buffer + 3M masks"])}</div>
         </div>
         <p class="note">Links open Amazon.in product pages directly. Prices move — the table is a shopping guide, not a quote.</p>`,
+      cyber: () => `
+        <div class="callout"><b>What a cyber blackout is:</b> a hostile cyber operation takes out power, telecom, banking, payment rails or cloud services. Power or internet can be gone for days to weeks while the cause is investigated. Your plan is the same as a cyclone outage — with three additions: <b>cash, a paper copy of your accounts, and a verified offline channel</b> to check on family. Do not wait for the news to tell you it was an attack; prepare for the outage.</div>
+
+        <div class="cols3">
+          <div class="colc"><h4>⏱ First 0–6 hours</h4>${ul(["Switch to cash — card and UPI terminals will not work", "Turn on mobile data only when needed; conserve battery", "If internet still works, screenshot your bank balances and recent transactions now", "Fill every container with water before pumps stop", "Charge phones, power banks, laptop, lanterns", "Send one message to the family group: 'safe, online, next check 18:00'"])}</div>
+          <div class="colc"><h4>🔒 Account lockdown</h4>${ul(["Do NOT try to 'verify' accounts over unsaved numbers or links — that is the scam wave that follows every incident", "Check bank statements only via the bank's official app or number printed on your card", "Freeze or lock cards in your banking app if you see unknown debits", "Change passwords for email and banking ONLY over your own trusted connection", "Enable transaction alerts (SMS/email) on every account — you need to see debits", "Write the last-4 digits of every card and your account numbers on paper"])}</div>
+          <div class="colc"><h4>📵 If the internet is down</h4>${ul(["Counters: go to the bank branch, do not rely on the app", "UPI will fail — carry ₹3,000–5,000 cash in small notes per adult", "Use SMS or a voice call, not WhatsApp, if data is gone", "Do not forward unverified screenshots of 'bank hacks' — rumours are the second attack", "Agree one fixed check-in time per day with your out-of-city contact", "Keep the radio on — FM reaches you when towers are down"])}</div>
+        </div>
+
+        <h4 style="margin-top:18px">🛡️ Stay safe from the attacks themselves</h4>
+        ${checklist("cyber", [
+          "Never install an app from a link — only from Play Store / App Store, and check the developer name",
+          "No bank, UPI app, or government body will ever call and ask for OTP, CVV, PIN or 'screen share'",
+          "Treat 'your account will be frozen / KYC update' messages as fraud until you verify at the branch",
+          "Use a different password for email, banking and everything else — reuse is how one leak becomes ten",
+          "Turn on two-factor authentication (2FA) on email, bank, UPI and social accounts",
+          "Install updates on phone and laptop the day they arrive — most attacks exploit known holes",
+          "Never share your screen on a call with an unknown caller",
+          "Do not use public Wi-Fi for banking — use mobile data",
+          "Keep one 'clean' phone or laptop for money tasks that never installs random apps",
+          "Report fraud within 24 hours — the 'golden hour' rule makes recovery far more likely",
+          "Register on the National Cyber Crime Reporting Portal (cybercrime.gov.in) and call 1930 on suspected fraud",
+        ])}
+
+        <div class="callout"><b>If you are hit — the ₹0-tolerance rule:</b> call your bank's official number and file with <b>1930</b> / cybercrime.gov.in in the <b>first hour</b>. Speed beats perfect information. Do not wait for a branch visit.
+        </div>
+
+        <h4 style="margin-top:18px">🏠 1-week cyber blackout kit</h4>
+        <table class="buy-table">
+          <thead><tr><th>Item</th><th>For 7 days</th><th>For 30 days</th><th>Why</th></tr></thead>
+          <tbody>
+            <tr><td>Drinking water</td><td>4 L × 4 people × 7 days = <b>112 L</b></td><td><b>480 L</b></td><td>Pumps fail when power fails</td></tr>
+            <tr><td>Ready-to-eat food</td><td>7 days · 3 meals × 4 people</td><td>30 days</td><td>No cooking without power or gas pressure</td></tr>
+            <tr><td>Cash (small notes)</td><td>₹5,000 per adult</td><td>₹15,000 per adult</td><td>No cards, no ATMs, no UPI</td></tr>
+            <tr><td>Power bank</td><td>2 × 20,000 mAh per phone</td><td>+ 12V lead-acid / LiFePO4 unit</td><td>Phone is your lifeline: ~1.5–3 full charges each</td></tr>
+            <tr><td>Light</td><td>2 lanterns + 1 headlamp + batteries</td><td>+ 20W solar panel</td><td>No grid; candles mean fire risk</td></tr>
+            <tr><td>Radio</td><td>1 crank/solar AM-FM</td><td>same</td><td>Reaches you when towers and internet are down</td></tr>
+            <tr><td>Water purification</td><td>Aquatabs 49mg × 30</td><td>× 100 + filter</td><td>Municipal supply may be contaminated</td></tr>
+            <tr><td>Medicine (parents)</td><td>14-day buffer</td><td>30-day buffer</td><td>Pharmacies can't bill; deliveries stop</td></tr>
+            <tr><td>Paper backup</td><td>Account numbers, last-4 digits of cards, bank branch phone, insurance numbers, ID scans</td><td>same in a waterproof pouch</td><td>If the phone dies you still need to prove who you are</td></tr>
+          </tbody>
+        </table>
+        <p class="note">Water sizing follows portable guidance — 1 gallon (≈3.8 L) per person per day for drinking and sanitation. The 4 L figure above leaves headroom for a family.</p>
+
+        <h4 style="margin-top:18px">📍 Regional notes (India)</h4>
+        ${ul(["<b>Odisha / coast:</b> cyber outage stacks on cyclone season — keep the cyclone kit and the cyber kit in the same bag. OSDMA 0674-2395398", "<b>Metro areas:</b> UPI dependence is total — keep ₹5,000 cash per adult before every long holiday, when digital outages are most disruptive", "<b>UPI app users:</b> if UPI is down, cards still work while the payment rail is up — but never online when the internet is out. Use the bank branch", "<b>Elderly parents:</b> write the bank phone number and the 1930 helpline on paper and tape it near their phone", "<b>North East / hill states:</b> road and telecom cuts can isolate you beyond the outage window — carry extra cash and a paper contact list"] )}
+
+        <h4 style="margin-top:18px">📞 Numbers to save (cyber)</h4>
+        <div class="emg-grid">
+          <div class="emg-card"><b><a href="tel:1930">1930</a></b><span>National cyber fraud helpline</span></div>
+          <div class="emg-card"><b><a href="https://cybercrime.gov.in" target="_blank" rel="noopener">cybercrime.gov.in</a></b><span>File an online complaint</span></div>
+          <div class="emg-card"><b><a href="tel:112">112</a></b><span>Unified emergency</span></div>
+          <div class="emg-card"><b>Bank's official number</b><span>Print it from the back of your card — never a search result</span></div>
+        </div>
+        <p class="note">If you suspect a scam: do not send money, do not share the OTP, call your bank's official number, then 1930. Hour one matters most.</p>`,
       calendar: () => `
         <div class="weeks">
           <div class="week"><h4>WEEK 1 · BASICS (₹5k)</h4>${ul(["Day 1: scan & upload documents", "Day 2: power banks + lanterns + radio", "Day 3: first aid kit + tablets + bottles", "Day 4: stock 2-week pantry", "Day 5: waterproof pouch + cash", "Day 6: family plan + save 112", "Day 7: book first aid class"])}</div>
