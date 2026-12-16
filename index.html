@@ -6,7 +6,7 @@
 <script>try{var t=localStorage.getItem("rh_theme");if(!t)t=(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light";document.documentElement.dataset.theme=t}catch(e){document.documentElement.dataset.theme="light"}</script>
 <title>ReadyHome India — Location-based Disaster Preparedness Plan Generator</title>
 <meta name="description" content="Type your location in India and get a complete, personalized disaster preparedness plan: risk profile, water, food, power, first aid, go-bags, home hardening, DIY techniques, shopping list and a 30-day build calendar.">
-<link rel="stylesheet" href="styles.css?v=6">
+<link rel="stylesheet" href="styles.css?v=7">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#b4501f">
 <link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png">
@@ -23,6 +23,7 @@
     </div>
     <nav>
       <button id="themeBtn" class="btn ghost" title="Toggle light / dark theme" aria-label="Toggle light or dark theme">🌙</button>
+      <a class="btn ghost" href="cyber.html" title="Cyber blackout guide">🛡️ Cyber</a>
       <select id="langSel" class="langsel" title="Language / भाषा / ଓଡ଼ିଆ / தமிழ்" aria-label="Language">
         <option value="en">English</option>
         <option value="hi">हिंदी</option>
@@ -38,6 +39,7 @@
   </div>
 </header>
 
+<div class="banner" style="background:#8a3b3b;color:#fff;text-align:center;padding:8px 14px;font-size:13.5px">New: <a href="cyber.html" style="color:#fff;font-weight:700">Cyber Blackout Survival Guide</a> · what to do in the first 6 hours, protect bank &amp; UPI, the 1-week kit, and the numbers to save</div>
 <div class="banner" style="background:var(--terra);color:#fff;text-align:center;padding:8px 14px;font-size:13.5px">New: <a href="scenario.html" style="color:#fff;font-weight:700">Cyclone Scenario Predictor</a> · paste any IMD/JTWC advisory, get the 3-scenario outlook + your prep countdown</div>
 
 <section class="hero">
@@ -104,7 +106,7 @@
 <script src="data.js"></script>
 <script src="shelters.js"></script>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" defer></script>
-<script src="app.js?v=6"></script>
+<script src="app.js?v=7"></script>
 
 <div id="drillModal" class="modal hidden" role="dialog" aria-modal="true" aria-label="Three minute evacuation drill">
   <div class="modal-card">
